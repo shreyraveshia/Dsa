@@ -1,0 +1,44 @@
+Template 1: Opposite Direction Pointers :-
+
+// Use for: Palindrome, Reverse, Two-sum variants
+void oppositePointers(string str) {
+    int left = 0;
+    int right = str.length() - 1;
+    
+    while(left < right) {
+        // Your logic here
+        // Usually: compare str[left] with str[right]
+        
+        left++;
+        right--;
+    }
+}
+
+Template 2: Same Direction (Fast & Slow) :-
+
+// Use for: Remove elements, In-place modification
+string sameDirection(string str) {
+    int slow = 0;
+    
+    for(int fast = 0; fast < str.length(); fast++) {
+        // If str[fast] should be kept
+        if(/* condition */) {
+            str[slow] = str[fast];
+            slow++;
+        }
+    }
+    
+    str.resize(slow);  // Remove extra elements
+    return str;
+}
+
+Template 3: Reverse a Range :-
+
+// Use for: Reversing substrings, Rotating strings
+void reverseRange(string &str, int left, int right) {
+    while(left < right) {
+        swap(str[left], str[right]);
+        left++;
+        right--;
+    }
+}
